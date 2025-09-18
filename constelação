@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Constelação da Amizade 🚀</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+      color: yellow;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    #mensagem {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ceu"></canvas>
+  <div id="mensagem">Amizade que atravessa o tempo e o espaço 🚀</div>
+
+  <script>
+    const canvas = document.getElementById("ceu");
+    const ctx = canvas.getContext("2d");
+
+    // Ajustar tamanho da tela
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    // Criar estrelas aleatórias
+    function estrelaAleatoria() {
+      return {
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        raio: Math.random() * 2,
+        brilho: Math.random()
+      };
+    }
+
+    const estrelas = [];
+    for (let i = 0; i < 150; i++) {
+      estrelas.push(estrelaAleatoria());
+    }
+
+    // Constelação fixa (5 pontos ligados)
+    const constelacao = [
+      {x: 200, y: 150},
+      {x: 300, y: 100},
+      {x: 400, y: 180},
+      {x: 500, y: 120},
+      {x: 600, y: 200}
+    ];
+
+    function desenhar() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Fundo estrelado
+      for (let e of estrelas) {
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.raio, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${e.brilho})`;
+        ctx.fill();
+      }
+
+      // Constelação
+      ctx.strokeStyle = "white";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(constelacao[0].x, constelacao[0].y);
+      for (let i = 1; i < constelacao.length; i++) {
+        ctx.lineTo(constelacao[i].x, constelacao[i].y);
+      }
+      ctx.stroke();
+
+      for (let p of constelacao) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+        ctx.fillStyle = "white";
+        ctx.fill();
+      }
+    }
+
+    function animar() {
+      for (let e of estrelas) {
+        e.brilho += (Math.random() - 0.5) * 0.05;
+        if (e.brilho < 0) e.brilho = 0;
+        if (e.brilho > 1) e.brilho = 1;
+      }
+      desenhar();
+      requestAnimationFrame(animar);
+    }
+
+    animar();
+
+    // Abrir playlist automática (coloque o link da música que quiser)
+    window.onload = () => {
+      window.open("https://open.spotify.com/playlist/37i9dQZF1DWYVURwQHUqnN", "_blank");
+    };
+  </script>
+</body>
+</html>
